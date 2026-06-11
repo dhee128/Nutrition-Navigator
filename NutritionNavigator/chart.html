@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition Chart | Nutrition Navigator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  
+
+    .chart-container {
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .chart-container h1 {
+      color: #ff8fab;
+      font-size: 2.2rem;
+    }
+    .chart-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+    .chart-inputs input, .chart-inputs select {
+      padding: 10px 15px;
+      border-radius: 20px;
+      border: 2px solid #ffb6c1;
+      font-family: inherit;
+      outline: none;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #ff8fab;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #ffb6c1;
+      transform: scale(1.05);
+    }
+
+    .charts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 50px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+    .charts.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    canvas {
+      background: #fff;
+      border-radius: 25px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 350px !important;
+      height: 350px !important;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      0% {opacity: 0; transform: scale(0.9);}
+      100% {opacity: 1; transform: scale(1);}
+    }
+
+    footer {
+      background: #ff8fab;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+ <!--  Navbar -->
+<nav class="navbar">
+  <div class="logo">🥗 Nutrition Navigator</div>
+  <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  <ul id="nav-menu">
+    <li><a href="HomePage.html">Home</a></li>
+    <li><a href="food.html">Foods</a></li>
+    <li><a href="children.html" class="active">Children</a></li>
+    <li><a href="chart.html">Chart</a></li>
+    <li><a href="weight.html">Weight</a></li>
+  </ul>
+</nav>
+
+
+  <!--  Chart Section -->
+  <section class="chart-container">
+    <h1>🍽️ Your Personalized Nutrition Chart</h1>
+    <p>Enter your details to generate a daily nutrition plan!</p>
+
+    <div class="chart-inputs">
+      <input type="number" id="age" placeholder="Age (years)">
+      <input type="number" id="weight" placeholder="Weight (kg)">
+      <input type="number" id="height" placeholder="Height (cm)">
+      <select id="activity">
+        <option value="low">Low Activity</option>
+        <option value="moderate">Moderate Activity</option>
+        <option value="high">High Activity</option>
+      </select>
+      <button onclick="generateChart()">Generate Chart</button>
+    </div>
+
+    <div class="charts" id="charts">
+      <canvas id="barChart"></canvas>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </section>
+
+  <footer>
+    Made with 💚 by Dheerka Dharshini | © 2025 Nutrition Navigator
+  </footer>
+
+  <script>
+    let barChart, pieChart;
+
+    function generateChart() {
+      const age = parseFloat(document.getElementById('age').value);
+      const weight = parseFloat(document.getElementById('weight').value);
+      const height = parseFloat(document.getElementById('height').value);
+      const activity = document.getElementById('activity').value;
+
+      if (!age || !weight || !height) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      //  Show chart section smoothly
+      const chartSection = document.getElementById("charts");
+      chartSection.classList.add("visible");
+
+      // ` Logical calorie calculation
+      let calories = 10 * weight + 6.25 * height - 5 * age + 100;
+      if (activity === "moderate") calories *= 1.2;
+      if (activity === "high") calories *= 1.4;
+
+      const protein = (calories * 0.2 / 4).toFixed(1);
+      const carbs = (calories * 0.5 / 4).toFixed(1);
+      const fat = (calories * 0.3 / 9).toFixed(1);
+      const fiber = (weight * 0.3).toFixed(1);
+
+      const labels = ["Protein (g)", "Carbs (g)", "Fat (g)", "Fiber (g)"];
+      const data = [protein, carbs, fat, fiber];
+      const colors = ["#FF8FAB", "#FFD1DC", "#C8F4E6", "#B5EAD7"];
+
+      if (barChart) barChart.destroy();
+      if (pieChart) pieChart.destroy();
+
+      // bar Chart
+      const ctx1 = document.getElementById('barChart').getContext('2d');
+      barChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            data,
+            backgroundColor: colors,
+            borderRadius: 10
+          }]
+        },
+        options: {
+          animation: {
+            duration: 1500,
+            easing: 'easeOutBounce'
+          },
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      // pie Chart
+      const ctx2 = document.getElementById('pieChart').getContext('2d');
+      pieChart = new Chart(ctx2, {
+        type: 'pie',
+        data: {
+          labels,
+          datasets: [{
+            data,
+            backgroundColor: colors
+          }]
+        },
+        options: {
+          animation: {
+            animateScale: true,
+            animateRotate: true,
+            duration: 1500
+          },
+          plugins: {
+            legend: { position: 'bottom' }
+          }
+        }
+      });
+    }
+  </script>
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-menu').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

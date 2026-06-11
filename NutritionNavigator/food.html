@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foods | Nutrition Navigator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🥗 Nutrition Navigator</div>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+    <ul id="nav-menu">
+      <li><a href="HomePage.html">Home</a></li>
+      <li><a href="food.html" class="active">Foods</a></li>
+      <li><a href="children.html">Children</a></li>
+      <li><a href="chart.html">Chart</a></li>
+      <li><a href="weight.html">Weight</a></li>
+    </ul>
+  </nav>
+
+  <section class="food-title">
+    <h1>Explore Healthy Foods!</h1>
+    <p>Colorful meals that keep kids happy and strong!</p>
+  </section>
+
+  <section class="food-grid">
+    <div class="food-card">
+      <img src="imagesproject1/apple.png" alt="Fruits">
+      <h3>Fruits</h3>
+      <a href="fruits.html" class="view-btn">View Foods</a>
+    </div>
+
+    <div class="food-card">
+      <img src="imagesproject1/image.png" alt="Vegetables">
+      <h3>Vegetables</h3>
+      <a href="vegetables.html" class="view-btn">View Foods</a>
+    </div>
+
+    <div class="food-card">
+      <img src="imagesproject1/grains.png" alt="Grains">
+      <h3>Grains</h3>
+      <a href="grains.html" class="view-btn">View Foods</a>
+    </div>
+
+    <div class="food-card">
+      <img src="imagesproject1/egg-Photoroom.png" alt="Protein">
+      <h3>Protein</h3>
+      <a href="protein.html" class="view-btn">View Foods</a>
+    </div>
+
+    <div class="food-card">
+      <img src="imagesproject1/milk-Photoroom.png" alt="Dairy">
+      <h3>Dairy</h3>
+      <a href="dairy.html" class="view-btn">View Foods</a>
+    </div>
+
+    <div class="food-card">
+      <img src="imagesproject1/cookies-Photoroom.png" alt="Snacks">
+      <h3>Snacks</h3>
+      <a href="snacks.html" class="view-btn">View Foods</a>
+    </div>
+  </section>
+
+  <section class="fun-fact">
+    <p>💡 Eating a rainbow of foods helps you get all kinds of vitamins!</p>
+  </section>
+
+
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-menu').classList.toggle('show');
+    }
+  </script>
+
+</body>
+</html>

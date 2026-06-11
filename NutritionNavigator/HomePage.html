@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition Navigator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🥗 Nutrition Navigator</div>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+    <ul id="nav-menu">
+      <li><a href="HomePage.html" class="active">Home</a></li>
+      <li><a href="food.html">Foods</a></li>
+      <li><a href="children.html">Children</a></li>
+      <li><a href="chart.html">Chart</a></li>
+      <li><a href="weight.html">Weight</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        <span class="highlight1">Healthy Food, </span><br>
+        <span class="highlight2">Happy Kids!</span>
+      </h1>
+      <p>A fun way to explore nutrition for children</p>
+      <a href="food.html" class="view-btn">Explore Foods</a>
+    </div>
+    <div class="hero-image">
+      <img src="imagesproject1/kidspic1-Photoroom.png" alt="Happy Kids Eating Healthy Foods">
+    </div>
+  </section>
+
+  <footer>
+    Made with 💚 by Dheerka Dharshini | © 2025 Nutrition Navigator
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-menu').classList.toggle('show');
+    }
+  </script>
+
+</body>
+</html>

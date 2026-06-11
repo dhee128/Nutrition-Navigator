@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weight Tracker | Nutrition Navigator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+
+    .weight-section {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .weight-section h1 {
+      font-size: 3rem;
+      color: #ff8fab;
+      margin-bottom: 10px;
+    }
+
+    .weight-section p {
+      font-size: 1.3rem;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .input-box {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .input-box input {
+      border: 2px solid #FFD6E0;
+      border-radius: 25px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      outline: none;
+      background-color: white;
+      transition: 0.3s ease;
+    }
+
+    .input-box input:focus {
+      border-color: #FF8FAB;
+      box-shadow: 0 0 8px rgba(255, 143, 171, 0.3);
+    }
+
+    button {
+      background: linear-gradient(90deg, #FF8FAB, #FFB6C1);
+      border: none;
+      color: white;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 10px rgba(255, 143, 171, 0.3);
+    }
+
+    .chart-card {
+      background: linear-gradient(145deg, #FFD6E0, #FFF0F3);
+      width: 85%;
+      max-width: 750px;
+      margin: 40px auto;
+      border-radius: 30px;
+      box-shadow: 0 8px 18px rgba(255, 143, 171, 0.2);
+      padding: 30px;
+      transition: 0.4s ease;
+    }
+
+    .chart-card:hover {
+      transform: scale(1.02);
+    }
+
+    canvas {
+      background: white;
+      border-radius: 20px;
+      padding: 15px;
+    }
+
+    .message {
+      font-size: 1.4rem;
+      margin-top: 15px;
+      color: #4a4a4a;
+    }
+
+    
+
+    @keyframes floatBox {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    footer {
+      text-align: center;
+      background-color: #FFD6E0;
+      padding: 15px;
+      border-radius: 25px 25px 0 0;
+      font-size: 1.1rem;
+      color: #4a4a4a;
+      width: 90%;
+      margin: 60px auto 0;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.05);
+    }
+
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 10px; }
+      .chart-card { width: 95%; }
+      .quote-box { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">🥗 Nutrition Navigator</div>
+  <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  <ul id="nav-menu">
+    <li><a href="HomePage.html">Home</a></li>
+    <li><a href="food.html">Foods</a></li>
+    <li><a href="children.html" class="active">Children</a></li>
+    <li><a href="chart.html">Chart</a></li>
+    <li><a href="weight.html">Weight</a></li>
+  </ul>
+</nav>
+
+  <section class="weight-section">
+    <h1> Weight Tracker</h1>
+    <p>Track your daily progress and celebrate every healthy step!</p>
+
+    <div class="input-box">
+      <input type="number" id="goal" placeholder="🎯 Goal Weight (kg)">
+      <input type="number" id="today" placeholder="📅 Today’s Weight (kg)">
+      <button onclick="addWeight()">Add Entry</button>
+      <button onclick="clearData()" style="background:#FFB6C1;">Reset</button>
+    </div>
+
+    <div class="chart-card">
+      <canvas id="weightChart"></canvas>
+      <p class="message" id="progressMessage"></p>
+    </div>
+
+
+  </section>
+
+  <footer>
+    Made with 💚 by Dheerka Dharshini | © 2025 Nutrition Navigator
+  </footer>
+
+  <script>
+    const ctx = document.getElementById('weightChart').getContext('2d');
+    let weightData = JSON.parse(localStorage.getItem("weights")) || [];
+    let dates = JSON.parse(localStorage.getItem("dates")) || [];
+    let goalWeight = localStorage.getItem("goalWeight") || null;
+    let chart;
+
+    window.onload = function() {
+      if (goalWeight) document.getElementById('goal').value = goalWeight;
+      updateChart();
+      updateMessage();
+      showQuote();
+    }
+
+    function addWeight() {
+      const goal = parseFloat(document.getElementById('goal').value);
+      const todayWeight = parseFloat(document.getElementById('today').value);
+
+      if (!goal || !todayWeight) {
+        alert("Please enter both goal and today’s weight!");
+        return;
+      }
+
+      goalWeight = goal;
+      localStorage.setItem("goalWeight", goal);
+
+      const today = new Date().toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short'
+      });
+
+      dates.push(today);
+      weightData.push(todayWeight);
+
+      localStorage.setItem("weights", JSON.stringify(weightData));
+      localStorage.setItem("dates", JSON.stringify(dates));
+
+      document.getElementById('today').value = "";
+      updateChart();
+      updateMessage();
+    }
+
+    function updateChart() {
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dates,
+          datasets: [{
+            label: 'Weight (kg)',
+            data: weightData,
+            borderColor: '#FF8FAB',
+            backgroundColor: 'rgba(255,143,171,0.2)',
+            borderWidth: 3,
+            tension: 0.4,
+            fill: true,
+            pointBackgroundColor: '#FF8FAB',
+            pointRadius: 5
+          }]
+        },
+        options: {
+          animation: { duration: 1200, easing: 'easeInOutCubic' },
+          scales: { y: { beginAtZero: false } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+ function updateMessage() {
+  const msgEl = document.getElementById("progressMessage");
+
+  if (weightData.length === 0 || !goalWeight) {
+    msgEl.innerText = "";
+    return;
+  }
+
+  //  If first entry, show “Start” message
+  if (weightData.length === 1) {
+    msgEl.innerText = "✨ Let’s start your healthy journey!";
+    return;
+  }
+
+  const todayWeight = weightData[weightData.length - 1];
+  const previousWeight = weightData[weightData.length - 2];
+
+  // Compare and give smart feedback
+  if (todayWeight > goalWeight) {
+    const diff = (todayWeight - goalWeight).toFixed(1);
+    msgEl.innerText = `🌿 You’re ${diff} kg away from your goal. Keep going!`;
+  } 
+  else if (todayWeight === goalWeight) {
+    msgEl.innerText = "🎉 Goal achieved! You’re doing amazing!";
+  } 
+  else {
+    const diff = (goalWeight - todayWeight).toFixed(1);
+    msgEl.innerText = `💪 Fantastic! You’re ${diff} kg below your goal — stay consistent!`;
+  }
+}
+
+    function clearData() {
+      if (confirm("Reset all your progress?")) {
+        localStorage.clear();
+        weightData = [];
+        dates = [];
+        goalWeight = null;
+        if (chart) chart.destroy();
+        document.getElementById('progressMessage').innerText = "";
+        document.getElementById('goal').value = "";
+      }
+    }
+
+   
+  </script>
+  <script>
+function saveWeight() {
+  const weight = document.getElementById("currentWeight").value;
+  const goal = document.getElementById("goalWeight").value;
+  localStorage.setItem("lastWeight", weight);
+  localStorage.setItem("goalWeight", goal);
+}
+
+window.onload = () => {
+  const savedWeight = localStorage.getItem("lastWeight");
+  const savedGoal = localStorage.getItem("goalWeight");
+  if (savedWeight) document.getElementById("currentWeight").value = savedWeight;
+  if (savedGoal) document.getElementById("goalWeight").value = savedGoal;
+};
+</script>
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-menu').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

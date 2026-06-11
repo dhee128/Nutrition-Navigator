@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthy Habits | Nutrition Navigator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .meal-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .meal-card:hover {
+      transform: scale(1.07);
+      box-shadow: 0 8px 18px rgba(255, 143, 171, 0.25);
+    }
+
+    .meal-card.clicked {
+      transform: scale(0.95);
+      transition: transform 0.15s ease;
+    }
+
+    .meal-popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 143, 171, 0.2);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(3px);
+    }
+
+    .meal-popup-content {
+      background: #fff;
+      border-radius: 25px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 340px;
+      animation: popUp 0.3s ease;
+    }
+
+    .meal-popup-content h2 {
+      color: #ff8fab;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .meal-popup-content p {
+      color: #555;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .meal-popup-content button {
+      background-color: #ff8fab;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 25px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .meal-popup-content button:hover {
+      background-color: #ffb6c1;
+    }
+
+    @keyframes popUp {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+
+<nav class="navbar">
+  <div class="logo">🥗 Nutrition Navigator</div>
+  <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  <ul id="nav-menu">
+    <li><a href="HomePage.html">Home</a></li>
+    <li><a href="food.html">Foods</a></li>
+    <li><a href="children.html" class="active">Children</a></li>
+    <li><a href="chart.html">Chart</a></li>
+    <li><a href="weight.html">Weight</a></li>
+  </ul>
+</nav>
+
+
+  <section class="child-hero">
+    <div class="hero-left">
+      <h1>Healthy Habits<br>for Happy Kids</h1>
+      <p>Discover fun ways to eat, play, and stay strong!</p>
+    </div>
+    <div class="hero-right">
+      <img src="imagesproject1/image-Photoroom (3).png" alt="Smiling Kid">
+    </div>
+  </section>
+
+  <section class="routine-section">
+    <h2>Daily Routine</h2>
+    <div class="routine-grid">
+      <div class="routine-card yellow">
+        <img src="https://img.icons8.com/color/96/sun--v1.png" alt="Breakfast">
+        <p>Eat Breakfast<br>Every Day</p>
+      </div>
+      <div class="routine-card blue">
+        <img src="https://img.icons8.com/color/96/water-bottle.png" alt="Drink Water">
+        <p>Drink<br>Water Often</p>
+      </div>
+      <div class="routine-card green">
+        <img src="https://img.icons8.com/color/96/carrot.png" alt="Veggies">
+        <p>Eat Your<br>Veggies</p>
+      </div>
+      <div class="routine-card purple">
+        <img src="imagesproject1/image-Photoroom (6).png" alt="Sleep">
+        <p>Get Enough<br>Sleep</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="meal-section">
+    <h2>Meal Time Fun</h2>
+    <div class="meal-grid">
+      <div class="meal-card pink" onclick="openMeal('breakfast')">
+        <h3>Breakfast</h3>
+        <img src="imagesproject1/image-Photoroom (7).png" alt="Egg">
+        <p>Egg</p>
+      </div>
+
+      <div class="meal-card peach" onclick="openMeal('lunch')">
+        <h3>Lunch</h3>
+        <img src="https://img.icons8.com/color/96/salad.png" alt="Salad">
+        <p>Salad</p>
+      </div>
+
+      <div class="meal-card mint" onclick="openMeal('dinner')">
+        <h3>Dinner</h3>
+        <img src="https://img.icons8.com/color/96/rice-bowl.png" alt="Rice">
+        <p>Rice</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips-section">
+    <div class="floating-elements">
+      <img src="imagesproject1/image-Photoroom (4).png" class="cloud cloud1" alt="Cloud">
+      <img src="imagesproject1/image-Photoroom (4).png" class="cloud cloud2" alt="Cloud">
+      <img src="imagesproject1/image-Photoroom (5).png" class="apple" alt="Apple">
+    </div>
+
+    <h2>Nutrition Tips</h2>
+    <div class="tips-box">
+      <ul>
+        <li>Eat a variety of fruits and veggies</li>
+        <li>Choose whole grains</li>
+        <li>Limit sugary drinks</li>
+      </ul>
+    </div>
+  </section>
+
+<div class="meal-popup" id="mealPopup">
+  <div class="meal-popup-content">
+    <h2 id="mealTitle"></h2>
+    <p id="mealDesc"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+function openMeal(meal) {
+  const popup = document.getElementById("mealPopup");
+  const title = document.getElementById("mealTitle");
+  const desc = document.getElementById("mealDesc");
+
+  const day = new Date().getDay();
+
+  const mealData = {
+    breakfast: [
+      { name: "Oats with Banana", tip: "Boosts your morning energy!" },
+      { name: "Fruit Pancakes", tip: "A sweet and healthy start!" },
+      { name: "Veg Sandwich", tip: "Colorful veggies for strength!" },
+      { name: "Poha", tip: "Light, tasty & full of fiber!" },
+      { name: "Idli & Sambar", tip: "Protein-packed South Indian joy!" },
+      { name: "Upma", tip: "Wholesome and quick!" },
+      { name: "Cornflakes & Milk", tip: "Crunchy breakfast for champions!" }
+    ],
+    lunch: [
+      { name: "Veg Pulao", tip: "Perfect mid-day meal!" },
+      { name: "Lemon Rice", tip: "Tangy and refreshing!" },
+      { name: "Chapathi & Kurma", tip: "Balanced and flavorful!" },
+      { name: "Tomato Rice", tip: "Quick, spicy & delicious!" },
+      { name: "Curd Rice", tip: "Cool and calming lunch!" },
+      { name: "Fried Rice", tip: "Full of colors and nutrients!" },
+      { name: "Sambar Rice", tip: "Classic South Indian meal!" }
+    ],
+    dinner: [
+      { name: "Vegetable Soup", tip: "Light and healthy!" },
+      { name: "Roti with Daal", tip: "Comfort food before bed!" },
+      { name: "Khichdi", tip: "Gentle and easy to digest!" },
+      { name: "Upma", tip: "Perfect quick meal!" },
+      { name: "Vegetable Dosa", tip: "Crispy & delightful dinner!" },
+      { name: "Rasam Rice", tip: "Soothing and flavorful!" },
+      { name: "Idiyappam", tip: "Light and tasty finish to your day!" }
+    ]
+  };
+
+const todayMeal = mealData[meal][day];
+
+let emoji = "";
+if (meal === "breakfast") {
+  emoji = "🍳";
+} else if (meal === "lunch") {
+  emoji = "🥗";
+} else if (meal === "dinner") {
+  emoji = "🍚";
+}
+
+title.innerText = `${emoji} ${todayMeal.name}`;
+desc.innerText = todayMeal.tip;
+popup.style.display = "flex";
+
+}
+
+function closePopup() {
+  document.getElementById("mealPopup").style.display = "none";
+}
+</script>
+<script>
+    function toggleMenu() {
+      document.getElementById('nav-menu').classList.toggle('show');
+    }
+  </script>
